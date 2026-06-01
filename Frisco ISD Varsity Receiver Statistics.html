@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///C:/Users/George%20Holland/Downloads/frisco-isd-receivers.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frisco ISD Varsity Receiver Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Frisco ISD Varsity Receiver Statistics_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --paper: #f5f1e8;
+    --paper-dim: #e8e2d3;
+    --rust: #b8311c;
+    --rust-deep: #8a1f10;
+    --gold: #d4a017;
+    --field: #1d3b1f;
+    --line: #2a2e3a;
+    --muted: #5a5e6a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Oswald', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,49,28,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(29,59,31,0.04) 0%, transparent 40%);
+  }
+
+  /* HEADER */
+  .masthead {
+    border-bottom: 4px double var(--ink);
+    padding: 28px 40px 18px;
+    background: var(--paper);
+    position: relative;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--rust) 0%, var(--rust) 33%, var(--ink) 33%, var(--ink) 66%, var(--gold) 66%);
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--rust);
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(38px, 6vw, 78px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  h1.title em {
+    font-style: italic;
+    color: var(--rust);
+    font-weight: 900;
+  }
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* NAV */
+  nav.tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0 40px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.tabs button {
+    background: none;
+    border: none;
+    padding: 18px 22px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--rust);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px 80px;
+  }
+
+  /* SECTION HEADER */
+  .section-head {
+    margin-bottom: 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .section-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .section-head .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filters label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .filters select, .filters input {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    padding: 8px 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    min-width: 180px;
+    cursor: pointer;
+  }
+  .filters input { cursor: text; }
+
+  /* TEAM CARDS */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .team-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 5px;
+    background: var(--school-color, var(--rust));
+  }
+  .team-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .team-card .school-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .team-card .mascot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .team-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    border-top: 1px solid var(--ink);
+    padding-top: 12px;
+  }
+  .team-stat {
+    text-align: center;
+  }
+  .team-stat .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    display: block;
+  }
+  .team-stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* DATA TABLE */
+  .table-wrap {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Oswald', sans-serif;
+  }
+  thead {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  th.num-col { text-align: right; }
+  th:hover { background: var(--rust-deep); }
+  th .arrow { opacity: 0.4; margin-left: 4px; font-size: 9px; }
+  th.sorted .arrow { opacity: 1; color: var(--gold); }
+  tbody tr {
+    border-bottom: 1px solid var(--paper-dim);
+    transition: background 0.1s;
+  }
+  tbody tr:hover { background: var(--paper-dim); }
+  tbody tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+  tbody tr:nth-child(even):hover { background: var(--paper-dim); }
+  td {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+  td.num { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  td.player { font-weight: 600; }
+  td.rank {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 900;
+    color: var(--muted);
+    width: 40px;
+  }
+  td.school {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  tr.top-three td.rank { color: var(--rust); font-size: 18px; }
+
+  /* LEADERBOARD CARDS */
+  .leaderboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .leader-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 24px;
+    position: relative;
+  }
+  .leader-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+  .leader-card .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .leader-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(245,241,232,0.15);
+  }
+  .leader-row:last-child { border-bottom: none; }
+  .leader-row .rank-big {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    width: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .leader-row .who {
+    flex: 1;
+  }
+  .leader-row .name {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .leader-row .team {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,241,232,0.5);
+    margin-top: 2px;
+  }
+  .leader-row .val {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 26px;
+  }
+
+  /* CHARTS */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .chart-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 24px;
+  }
+  .chart-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .chart-card .chart-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 60px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .bar-row .bar-label {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-row .bar-track {
+    height: 22px;
+    background: var(--paper-dim);
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-row .bar-fill {
+    height: 100%;
+    background: var(--rust);
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bar-row .bar-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: right;
+  }
+
+  /* SCHOOL DETAIL VIEW */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    margin-bottom: 16px;
+    padding: 0;
+  }
+  .back-btn:hover { color: var(--rust); }
+  .school-header {
+    border-top: 6px solid var(--school-color, var(--rust));
+    background: var(--paper);
+    padding: 24px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: end;
+  }
+  .school-header h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .school-header .mascot-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .school-header .school-totals {
+    display: flex;
+    gap: 24px;
+  }
+  .school-header .stat-block {
+    text-align: right;
+  }
+  .school-header .stat-block .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--rust);
+  }
+  .school-header .stat-block .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .receiver-block {
+    border: 2px solid var(--ink);
+    margin-bottom: 16px;
+    background: var(--paper);
+  }
+  .receiver-block .player-head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .receiver-block .player-head .pname {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  .receiver-block .player-head .ptotals {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .receiver-block table { font-size: 13px; }
+  .receiver-block thead { background: var(--paper-dim); color: var(--ink); }
+  .receiver-block thead th { font-size: 10px; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .empty .big {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 48px;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 4px double var(--ink);
+    padding: 24px 40px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .view { display: none; animation: fadeIn 0.3s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 700px) {
+    .masthead { padding: 20px; }
+    nav.tabs { padding: 0 20px; }
+    main { padding: 24px 20px 60px; }
+    .school-header { grid-template-columns: 1fr; }
+    .school-header .school-totals { justify-content: flex-start; }
+    .school-header .stat-block { text-align: left; }
+    .bar-row { grid-template-columns: 110px 1fr 50px; }
+    .bar-row .bar-label { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">
+    <span><span class="live-dot"></span>2026 SEASON · WEEK 0</span>
+    <span>FRISCO, TEXAS</span>
+  </div>
+  <h1 class="title">Frisco ISD<br><em>Varsity Receivers</em></h1>
+  <div class="subtitle">Cumulative &amp; weekly statistics — sourced from MaxPreps · updated weekly</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-view="schools">Schools</button>
+  <button class="tab-btn" data-view="leaders">Leaderboards</button>
+  <button class="tab-btn" data-view="charts">Visualizations</button>
+  <button class="tab-btn" data-view="all-players">All Receivers</button>
+</nav>
+
+<main>
+
+  <!-- SCHOOLS VIEW -->
+  <section class="view active" id="view-schools">
+    <div class="section-head">
+      <h2>The Twelve</h2>
+      <span class="meta">Tap a school for receiver detail</span>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      <div class="team-card" style="--school-color:#1f3a8a" onclick="openSchool(&#39;Wakeland&#39;)">
+        <div class="school-name">Wakeland</div>
+        <div class="mascot">Wolverines</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#0f5132" onclick="openSchool(&#39;Lone Star&#39;)">
+        <div class="school-name">Lone Star</div>
+        <div class="mascot">Rangers</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#7c0a02" onclick="openSchool(&#39;Centennial&#39;)">
+        <div class="school-name">Centennial</div>
+        <div class="mascot">Titans</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#1a1a1a" onclick="openSchool(&#39;Emerson&#39;)">
+        <div class="school-name">Emerson</div>
+        <div class="mascot">Mavericks</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#6b2c0a" onclick="openSchool(&#39;Heritage&#39;)">
+        <div class="school-name">Heritage</div>
+        <div class="mascot">Coyotes</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#003049" onclick="openSchool(&#39;Memorial&#39;)">
+        <div class="school-name">Memorial</div>
+        <div class="mascot">Warriors</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#b8860b" onclick="openSchool(&#39;Reedy&#39;)">
+        <div class="school-name">Reedy</div>
+        <div class="mascot">Lions</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#a4161a" onclick="openSchool(&#39;Liberty&#39;)">
+        <div class="school-name">Liberty</div>
+        <div class="mascot">Redhawks</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#1c2541" onclick="openSchool(&#39;Panther Creek&#39;)">
+        <div class="school-name">Panther Creek</div>
+        <div class="mascot">Panthers</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#4a154b" onclick="openSchool(&#39;Independence&#39;)">
+        <div class="school-name">Independence</div>
+        <div class="mascot">Knights</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#d62828" onclick="openSchool(&#39;Lebanon Trail&#39;)">
+        <div class="school-name">Lebanon Trail</div>
+        <div class="mascot">Blazers</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    
+      <div class="team-card" style="--school-color:#283618" onclick="openSchool(&#39;Frisco&#39;)">
+        <div class="school-name">Frisco</div>
+        <div class="mascot">Raccoons</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">0</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL DETAIL -->
+  <section class="view" id="view-school-detail">
+    <button class="back-btn" onclick="showView(&#39;schools&#39;)">← Back to all schools</button>
+    <div id="schoolDetailContent"></div>
+  </section>
+
+  <!-- LEADERBOARDS -->
+  <section class="view" id="view-leaders">
+    <div class="section-head">
+      <h2>Leaderboards</h2>
+      <span class="meta">Top 5 across all schools</span>
+    </div>
+    <div class="leaderboard-grid" id="leaderboardGrid"><div class="empty" style="grid-column:1/-1;"><div class="big">Season hasn't started.</div>Leaderboards activate after Week 1 stats are entered.</div></div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="view" id="view-charts">
+    <div class="section-head">
+      <h2>Visualizations</h2>
+      <span class="meta">Team comparisons</span>
+    </div>
+    <div class="chart-grid" id="chartGrid"><div class="empty"><div class="big">No data to chart yet.</div>Bars will fill in as weekly stats are added.</div></div>
+  </section>
+
+  <!-- ALL PLAYERS -->
+  <section class="view" id="view-all-players">
+    <div class="section-head">
+      <h2>All Receivers</h2>
+      <span class="meta">Sort &amp; filter</span>
+    </div>
+    <div class="filters">
+      <label>School
+        <select id="filterSchool">
+          <option value="">All schools</option>
+        <option value="Wakeland">Wakeland</option><option value="Lone Star">Lone Star</option><option value="Centennial">Centennial</option><option value="Emerson">Emerson</option><option value="Heritage">Heritage</option><option value="Memorial">Memorial</option><option value="Reedy">Reedy</option><option value="Liberty">Liberty</option><option value="Panther Creek">Panther Creek</option><option value="Independence">Independence</option><option value="Lebanon Trail">Lebanon Trail</option><option value="Frisco">Frisco</option></select>
+      </label>
+      <label>Search player
+        <input type="text" id="filterName" placeholder="Player name...">
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table id="allPlayersTable">
+        <thead>
+          <tr>
+            <th data-sort="rank" class="num-col">#</th>
+            <th data-sort="name">Player</th>
+            <th data-sort="school">School</th>
+            <th data-sort="rec" class="num-col sorted">REC <span class="arrow">▼</span></th>
+            <th data-sort="yds" class="num-col">YDS <span class="arrow">▼</span></th>
+            <th data-sort="td" class="num-col">TD <span class="arrow">▼</span></th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr class="top-three">
+      <td class="rank">1</td>
+      <td class="player">WR #1</td>
+      <td class="school">Wakeland</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="top-three">
+      <td class="rank">2</td>
+      <td class="player">WR #2</td>
+      <td class="school">Wakeland</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="top-three">
+      <td class="rank">3</td>
+      <td class="player">WR #3</td>
+      <td class="school">Wakeland</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">4</td>
+      <td class="player">WR #1</td>
+      <td class="school">Lone Star</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">5</td>
+      <td class="player">WR #2</td>
+      <td class="school">Lone Star</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">6</td>
+      <td class="player">WR #3</td>
+      <td class="school">Lone Star</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">7</td>
+      <td class="player">WR #1</td>
+      <td class="school">Centennial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">8</td>
+      <td class="player">WR #2</td>
+      <td class="school">Centennial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">9</td>
+      <td class="player">WR #3</td>
+      <td class="school">Centennial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">10</td>
+      <td class="player">WR #1</td>
+      <td class="school">Emerson</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">11</td>
+      <td class="player">WR #2</td>
+      <td class="school">Emerson</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">12</td>
+      <td class="player">WR #3</td>
+      <td class="school">Emerson</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">13</td>
+      <td class="player">WR #1</td>
+      <td class="school">Heritage</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">14</td>
+      <td class="player">WR #2</td>
+      <td class="school">Heritage</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">15</td>
+      <td class="player">WR #3</td>
+      <td class="school">Heritage</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">16</td>
+      <td class="player">WR #1</td>
+      <td class="school">Memorial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">17</td>
+      <td class="player">WR #2</td>
+      <td class="school">Memorial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">18</td>
+      <td class="player">WR #3</td>
+      <td class="school">Memorial</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">19</td>
+      <td class="player">WR #1</td>
+      <td class="school">Reedy</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">20</td>
+      <td class="player">WR #2</td>
+      <td class="school">Reedy</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">21</td>
+      <td class="player">WR #3</td>
+      <td class="school">Reedy</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">22</td>
+      <td class="player">WR #1</td>
+      <td class="school">Liberty</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">23</td>
+      <td class="player">WR #2</td>
+      <td class="school">Liberty</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">24</td>
+      <td class="player">WR #3</td>
+      <td class="school">Liberty</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">25</td>
+      <td class="player">WR #1</td>
+      <td class="school">Panther Creek</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">26</td>
+      <td class="player">WR #2</td>
+      <td class="school">Panther Creek</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">27</td>
+      <td class="player">WR #3</td>
+      <td class="school">Panther Creek</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">28</td>
+      <td class="player">WR #1</td>
+      <td class="school">Independence</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">29</td>
+      <td class="player">WR #2</td>
+      <td class="school">Independence</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">30</td>
+      <td class="player">WR #3</td>
+      <td class="school">Independence</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">31</td>
+      <td class="player">WR #1</td>
+      <td class="school">Lebanon Trail</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">32</td>
+      <td class="player">WR #2</td>
+      <td class="school">Lebanon Trail</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">33</td>
+      <td class="player">WR #3</td>
+      <td class="school">Lebanon Trail</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">34</td>
+      <td class="player">WR #1</td>
+      <td class="school">Frisco</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">35</td>
+      <td class="player">WR #2</td>
+      <td class="school">Frisco</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  
+    <tr class="">
+      <td class="rank">36</td>
+      <td class="player">WR #3</td>
+      <td class="school">Frisco</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Frisco ISD Varsity Receiver Statistics · Data sourced from MaxPreps.com · Unofficial · 2026
+</footer>
+
+<script>
+/* ============================================================
+   DATA — EDIT HERE TO UPDATE WEEKLY STATS
+   ============================================================
+   Each school has: name, mascot, color, and an array of receivers.
+   Each receiver has weekly stats. Cumulative totals are auto-calculated.
+
+   To add a player's week:  push { week: 1, rec: 5, yds: 78, td: 1 }
+   To add a new player: add to the receivers array.
+
+   For the 2026 season opener, all stats start at 0.
+   ============================================================ */
+
+const SCHOOLS = [
+  { name: "Wakeland",        mascot: "Wolverines", color: "#1f3a8a" },
+  { name: "Lone Star",       mascot: "Rangers",    color: "#0f5132" },
+  { name: "Centennial",      mascot: "Titans",     color: "#7c0a02" },
+  { name: "Emerson",         mascot: "Mavericks",  color: "#1a1a1a" },
+  { name: "Heritage",        mascot: "Coyotes",    color: "#6b2c0a" },
+  { name: "Memorial",        mascot: "Warriors",   color: "#003049" },
+  { name: "Reedy",           mascot: "Lions",      color: "#b8860b" },
+  { name: "Liberty",         mascot: "Redhawks",   color: "#a4161a" },
+  { name: "Panther Creek",   mascot: "Panthers",   color: "#1c2541" },
+  { name: "Independence",    mascot: "Knights",    color: "#4a154b" },
+  { name: "Lebanon Trail",   mascot: "Blazers",    color: "#d62828" },
+  { name: "Frisco",          mascot: "Raccoons",   color: "#283618" },
+];
+
+// Sample roster placeholders — replace with real names and weekly numbers.
+// Format: { name: "First Last", weeks: [{ week: 1, rec: 0, yds: 0, td: 0 }, ...] }
+const RECEIVERS = {
+  "Wakeland":      [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Lone Star":     [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Centennial":    [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Emerson":       [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Heritage":      [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Memorial":      [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Reedy":         [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Liberty":       [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Panther Creek": [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Independence":  [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Lebanon Trail": [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+  "Frisco":        [ph("WR #1"), ph("WR #2"), ph("WR #3")],
+};
+
+function ph(name) {
+  return { name, weeks: [] };
+}
+
+/* ============================================================
+   COMPUTATIONS
+   ============================================================ */
+
+function playerTotals(p) {
+  return p.weeks.reduce(
+    (acc, w) => ({ rec: acc.rec + (w.rec||0), yds: acc.yds + (w.yds||0), td: acc.td + (w.td||0) }),
+    { rec: 0, yds: 0, td: 0 }
+  );
+}
+
+function schoolTotals(schoolName) {
+  const players = RECEIVERS[schoolName] || [];
+  return players.reduce((acc, p) => {
+    const t = playerTotals(p);
+    return { rec: acc.rec + t.rec, yds: acc.yds + t.yds, td: acc.td + t.td };
+  }, { rec: 0, yds: 0, td: 0 });
+}
+
+function allPlayersFlat() {
+  const out = [];
+  for (const school of SCHOOLS) {
+    for (const p of (RECEIVERS[school.name] || [])) {
+      const t = playerTotals(p);
+      out.push({ name: p.name, school: school.name, color: school.color, ...t, weeks: p.weeks });
+    }
+  }
+  return out;
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+
+function renderSchools() {
+  const grid = document.getElementById('teamGrid');
+  grid.innerHTML = SCHOOLS.map(s => {
+    const t = schoolTotals(s.name);
+    return `
+      <div class="team-card" style="--school-color:${s.color}" onclick="openSchool('${s.name}')">
+        <div class="school-name">${s.name}</div>
+        <div class="mascot">${s.mascot}</div>
+        <div class="team-stats">
+          <div class="team-stat"><span class="num">${t.rec}</span><span class="lbl">Rec</span></div>
+          <div class="team-stat"><span class="num">${t.yds}</span><span class="lbl">Yards</span></div>
+          <div class="team-stat"><span class="num">${t.td}</span><span class="lbl">TD</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openSchool(schoolName) {
+  const school = SCHOOLS.find(s => s.name === schoolName);
+  const players = RECEIVERS[schoolName] || [];
+  const t = schoolTotals(schoolName);
+
+  // Determine which weeks exist across all players
+  const allWeeks = new Set();
+  players.forEach(p => p.weeks.forEach(w => allWeeks.add(w.week)));
+  const weekList = [...allWeeks].sort((a,b) => a-b);
+
+  const playerBlocks = players.map(p => {
+    const tot = playerTotals(p);
+    const weekRows = weekList.length === 0
+      ? `<tr><td colspan="4" style="text-align:center; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.15em; padding:20px;">SEASON HAS NOT STARTED</td></tr>`
+      : weekList.map(wk => {
+          const w = p.weeks.find(x => x.week === wk) || { rec: '—', yds: '—', td: '—' };
+          return `<tr>
+            <td><strong>WK ${wk}</strong></td>
+            <td class="num">${w.rec}</td>
+            <td class="num">${w.yds}</td>
+            <td class="num">${w.td}</td>
+          </tr>`;
+        }).join('')
+        + `<tr style="background:var(--paper-dim); font-weight:700;">
+            <td><strong>TOTAL</strong></td>
+            <td class="num">${tot.rec}</td>
+            <td class="num">${tot.yds}</td>
+            <td class="num">${tot.td}</td>
+          </tr>`;
+
+    return `
+      <div class="receiver-block">
+        <div class="player-head">
+          <span class="pname">${p.name}</span>
+          <span class="ptotals">${tot.rec} REC · ${tot.yds} YDS · ${tot.td} TD</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Week</th><th class="num-col" style="text-align:right">REC</th><th class="num-col" style="text-align:right">YDS</th><th class="num-col" style="text-align:right">TD</th></tr>
+          </thead>
+          <tbody>${weekRows}</tbody>
+        </table>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('schoolDetailContent').innerHTML = `
+    <div class="school-header" style="--school-color:${school.color}">
+      <div>
+        <h2>${school.name}</h2>
+        <div class="mascot-tag">${school.mascot} · Frisco ISD</div>
+      </div>
+      <div class="school-totals">
+        <div class="stat-block"><div class="num">${t.rec}</div><div class="lbl">Receptions</div></div>
+        <div class="stat-block"><div class="num">${t.yds}</div><div class="lbl">Yards</div></div>
+        <div class="stat-block"><div class="num">${t.td}</div><div class="lbl">Touchdowns</div></div>
+      </div>
+    </div>
+    ${players.length === 0
+      ? `<div class="empty"><div class="big">No roster yet</div>Add receivers to this school in the data block.</div>`
+      : playerBlocks}
+  `;
+  showView('school-detail');
+}
+
+function renderLeaderboards() {
+  const players = allPlayersFlat();
+  const grid = document.getElementById('leaderboardGrid');
+
+  if (players.every(p => p.rec === 0 && p.yds === 0 && p.td === 0)) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><div class="big">Season hasn't started.</div>Leaderboards activate after Week 1 stats are entered.</div>`;
+    return;
+  }
+
+  const cats = [
+    { key: 'rec', title: 'Receptions', sub: 'Most catches' },
+    { key: 'yds', title: 'Receiving Yards', sub: 'Most yards' },
+    { key: 'td',  title: 'Touchdowns', sub: 'Most TDs' },
+  ];
+
+  grid.innerHTML = cats.map(cat => {
+    const top = [...players].sort((a,b) => b[cat.key] - a[cat.key]).slice(0, 5);
+    return `
+      <div class="leader-card">
+        <h3>${cat.title}</h3>
+        <div class="sub">${cat.sub}</div>
+        ${top.map((p, i) => `
+          <div class="leader-row">
+            <div class="rank-big">${i+1}</div>
+            <div class="who">
+              <div class="name">${p.name}</div>
+              <div class="team">${p.school}</div>
+            </div>
+            <div class="val">${p[cat.key]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCharts() {
+  const grid = document.getElementById('chartGrid');
+  const teamTotals = SCHOOLS.map(s => ({ school: s.name, color: s.color, ...schoolTotals(s.name) }));
+
+  const allZero = teamTotals.every(t => t.rec === 0 && t.yds === 0 && t.td === 0);
+  if (allZero) {
+    grid.innerHTML = `<div class="empty"><div class="big">No data to chart yet.</div>Bars will fill in as weekly stats are added.</div>`;
+    return;
+  }
+
+  const metrics = [
+    { key: 'yds', label: 'Receiving Yards by School', sub: 'Cumulative team totals' },
+    { key: 'rec', label: 'Receptions by School', sub: 'Cumulative team totals' },
+    { key: 'td',  label: 'Touchdowns by School', sub: 'Cumulative team totals' },
+  ];
+
+  grid.innerHTML = metrics.map(m => {
+    const sorted = [...teamTotals].sort((a,b) => b[m.key] - a[m.key]);
+    const max = Math.max(...sorted.map(t => t[m.key]), 1);
+    return `
+      <div class="chart-card">
+        <h3>${m.label}</h3>
+        <div class="chart-sub">${m.sub}</div>
+        ${sorted.map(t => `
+          <div class="bar-row">
+            <div class="bar-label">${t.school}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${(t[m.key]/max)*100}%; background:${t.color}"></div>
+            </div>
+            <div class="bar-val">${t[m.key]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+let sortState = { key: 'rec', dir: 'desc' };
+
+function renderAllPlayers() {
+  const tbody = document.querySelector('#allPlayersTable tbody');
+  const selSchool = document.getElementById('filterSchool').value;
+  const nameQuery = document.getElementById('filterName').value.toLowerCase().trim();
+
+  let players = allPlayersFlat();
+  if (selSchool) players = players.filter(p => p.school === selSchool);
+  if (nameQuery) players = players.filter(p => p.name.toLowerCase().includes(nameQuery));
+
+  players.sort((a, b) => {
+    let av = a[sortState.key], bv = b[sortState.key];
+    if (typeof av === 'string') {
+      return sortState.dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+    }
+    return sortState.dir === 'asc' ? av - bv : bv - av;
+  });
+
+  if (players.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.15em;">NO MATCHES</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = players.map((p, i) => `
+    <tr class="${i < 3 ? 'top-three' : ''}">
+      <td class="rank">${i+1}</td>
+      <td class="player">${p.name}</td>
+      <td class="school">${p.school}</td>
+      <td class="num">${p.rec}</td>
+      <td class="num">${p.yds}</td>
+      <td class="num">${p.td}</td>
+    </tr>
+  `).join('');
+}
+
+function populateFilters() {
+  const sel = document.getElementById('filterSchool');
+  SCHOOLS.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = s.name;
+    sel.appendChild(opt);
+  });
+}
+
+/* ============================================================
+   VIEW SWITCHING
+   ============================================================ */
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => showView(btn.dataset.view));
+});
+
+/* ============================================================
+   TABLE SORT + FILTER WIRING
+   ============================================================ */
+
+document.querySelectorAll('#allPlayersTable th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortState.key === key) {
+      sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortState.key = key;
+      sortState.dir = (key === 'name' || key === 'school') ? 'asc' : 'desc';
+    }
+    document.querySelectorAll('#allPlayersTable th').forEach(t => t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    th.querySelector('.arrow') && (th.querySelector('.arrow').textContent = sortState.dir === 'asc' ? '▲' : '▼');
+    renderAllPlayers();
+  });
+});
+
+document.getElementById('filterSchool').addEventListener('change', renderAllPlayers);
+document.getElementById('filterName').addEventListener('input', renderAllPlayers);
+
+/* ============================================================
+   INITIAL RENDER
+   ============================================================ */
+populateFilters();
+renderSchools();
+renderLeaderboards();
+renderCharts();
+renderAllPlayers();
+</script>
+
+
+
+</body></html>
